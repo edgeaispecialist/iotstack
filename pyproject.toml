@@ -1,0 +1,36 @@
+[project]
+name = "iotstack"
+version = "0.3.0"
+description = "Open-source, self-hostable IoT platform — device registration, telemetry ingestion, and device shadow."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.139.2",
+    "httpx>=0.28.1",
+    "influxdb>=5.3.2",
+    "paho-mqtt>=2.1.0",
+    "psycopg2-binary>=2.9.12",
+    "pydantic>=2.13.4",
+    "python-dotenv>=1.2.2",
+    "requests>=2.34.2",
+    "ruff>=0.15.22",
+    "sqlalchemy>=2.0.51",
+    "uvicorn[standard]>=0.51.0",
+]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 79
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]
+
+[tool.ruff.lint.isort]
+known-first-party = [
+    "config", "database", "models", "schemas",
+    "repository", "routes", "anomaly", "storage",
+    "mqtt_listener",
+]
